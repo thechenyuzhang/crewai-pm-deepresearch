@@ -1,3 +1,13 @@
 .env
 prd_reports/*
 deepresearch_reports/*
+
+# Local development files
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env.local
+prd_reports/*.md
+deepresearch_reports/*.md

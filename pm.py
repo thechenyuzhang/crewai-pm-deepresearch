@@ -27,7 +27,7 @@ def product_manager_task(agent, topic):
     )
 
 def get_output_filename():
-    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     filename = f"prd_reports/prd_report_{timestamp}.md"
     return filename
 

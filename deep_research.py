@@ -7,7 +7,8 @@ from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
-os.environ["SERPER_API_KEY"] = os.getenv("SERPER_API_KEY")
+if not os.getenv("SERPER_API_KEY"):
+    raise RuntimeError("Set SERPER_API_KEY for the research workflow.")
 
 search_tool = SerperDevTool()
 
@@ -34,7 +35,7 @@ def create_research_task(agent, topic):
     )
 
 def get_output_filename():
-    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     filename = f"deepresearch_reports/research_result_{timestamp}.md"
     return filename
 

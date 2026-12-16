@@ -1,31 +1,19 @@
-# .env
+# Two CrewAI workflows • Research and product planning
 
-fill out the secrets in the .env.example and rename it to .env
+Give the same idea to two workflows and compare their deliverables. One searches for evidence. The other turns a product brief into requirements that engineers can review.
 
-# set up environment
+## How it works
 
-Ensure you have Python >=3.10 <3.13 installed on your system.
+[The research script](deep_research.py) takes a topic and targets `deepresearch_reports/`. [The planning script](pm.py) takes a product idea and targets `prd_reports/`. Both include microseconds in output filenames to reduce collisions between runs. Generated Markdown is ignored by Git by default. Watch the [recorded walkthrough](https://www.loom.com/share/0fbab4a7d3e446fa8b4991b0e6c784de).
 
-First, install all the requirements
+For a live run, use Python 3.10 to 3.12 and install [requirements](requirements.txt) in a virtual environment. Configure local secrets using [.env.example](.env.example). Running either script can incur model or search fees.
 
-```bash
-pip install -r requirements.txt
+## Offline check
+
+```sh
+python3 -m py_compile deep_research.py pm.py
 ```
 
-# how to run
+## Results and limits
 
-run the product manager agent where it would generate a report in the prd_reports folder
-
-```bash
-python pm.py
-```
-
-run the deep research agent where it would perform the online search and generate a report in the deepresearch_reports folder
-
-```bash
-python deep_research.py
-```
-
-# demo video
-
-https://www.loom.com/share/0fbab4a7d3e446fa8b4991b0e6c784de?sid=f81c6b16-9bbb-42cc-a4fb-a8a9b8b7ab64
+Both scripts parse locally. The report directories are placeholders. Check a future research report for traceable sources and its corresponding PRD for testable acceptance criteria.
