@@ -1,36 +1,46 @@
-# Two CrewAI workflows · Research and product planning
+# What belongs in a research report, and what belongs in a product brief?
 
-Give the same idea to two workflows and compare their deliverables. One searches for evidence. The other turns a product brief into requirements that engineers can review.
+A reading group wants help choosing its next paper. Someone proposes showing every paper's estimated reading time before members vote. It sounds useful. Do we know that lack of time is why members abandon papers?
 
-## One brief, two different decisions
+I explored that gap with two small CrewAI workflows. Each script creates one agent and one task. One asks for a sourced report, the other for a product requirements document (PRD). They run independently, so a person decides which research claims are strong enough to become requirements.
 
-Suppose the brief is “Help a reading group choose its next paper.” A useful research question is which factors actually prevent members from reading a selection. A useful product requirement is that a member can see the estimated reading time before voting.
+[Watch the recorded walkthrough](https://www.loom.com/share/0fbab4a7d3e446fa8b4991b0e6c784de)
 
-| Workflow | Example deliverable | Review question |
+## Follow one idea through the two workflows
+
+| | [Research specialist](deep_research.py) | [Product manager](pm.py) |
 |---|---|---|
-| Research | A table of barriers, sources and unresolved claims | Can a reader trace every factual claim to evidence? |
-| Product planning | A voting flow with acceptance criteria | Could an engineer tell when the behavior is correct? |
+| Example input | Why do reading groups skip assigned papers? | Help a reading group vote on its next paper |
+| Task | Search for evidence and organize findings with references | Specify users, behavior, edge cases, acceptance criteria and risks |
+| Markdown destination | `deepresearch_reports/` | `prd_reports/` |
+| Reviewer decision | Does the evidence support the claimed barrier? | Can an engineer test the proposed behavior? |
 
-One illustrative acceptance check would add two papers, let one person change their vote and verify that the total still counts one voter. The example is a proposed test written for this guide.
+An example acceptance test is to add two papers, cast one vote, change that vote and check that the total still counts one voter. It tests a concrete property of voting. It tells us nothing about whether displaying reading time increases participation.
 
-## Implementation
+## The handoff I would keep explicit
 
-[The research script](deep_research.py) takes a topic and targets `deepresearch_reports/`. [The planning script](pm.py) takes a product idea and targets `prd_reports/`. Both include microseconds in output filenames to reduce collisions between runs. Generated Markdown is ignored by Git by default. Watch the [recorded walkthrough](https://www.loom.com/share/0fbab4a7d3e446fa8b4991b0e6c784de).
+Before adding a reading-time estimate to the PRD, attach the supporting source or label it as an assumption. A short interview could reveal that unfamiliar prerequisites matter more. That would change the proposed feature before anyone builds it.
 
-For a live run, use Python 3.10 to 3.12 and install [requirements](requirements.txt) in a virtual environment. Configure local secrets using [.env.example](.env.example). Running either script can incur model or search fees.
+The example above illustrates how to review the two documents. The report directories are placeholders and generated Markdown is ignored by Git. No saved output here establishes the quality of either workflow.
 
-## Local check
+<details>
+<summary>Check the scripts and configure an optional live run</summary>
+
+Use Python 3.10 through 3.12. To parse the two entry points without invoking a model or search tool, run the following from the repository root.
 
 ```sh
 python3 -m py_compile deep_research.py pm.py
 ```
 
-## Verification and limits
+Both scripts passed this syntax check. For a separate live experiment, install the [dependencies](requirements.txt) in a virtual environment and configure local credentials using [.env.example](.env.example). Each command prompts for input. Both can incur model charges, and the research workflow also uses a search service.
 
-Both scripts parse locally. The report directories are placeholders. Check a future research report for traceable sources and its corresponding PRD for testable acceptance criteria.
+```sh
+python3 deep_research.py
+python3 pm.py
+```
 
-## Reuse the output responsibly
+Both scripts include microseconds in output filenames. Keep the brief, version of the task instructions and resulting file together when comparing runs.
 
-Keep the research sources with the brief when drafting requirements. A plausible proposal can still depend on an unsupported assumption. Mark that assumption explicitly and record which interview or measurement would change the plan.
+</details>
 
 [Chenyu Zhang](https://www.chenyuzhang.com/) · [More projects](https://www.chenyuzhang.com/#home)
